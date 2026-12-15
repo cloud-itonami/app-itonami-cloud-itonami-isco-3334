@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3334
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.realestatepropertymanagement.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3334")
+  (:iri-base "https://itonami.cloud/ns/real-estate-property-management#")
+
+  (class :real-estate-property-management/PropertyListing
+    (:extends [:kotoba/Resource])
+    (:implements [:real-estate-property-management/DomainGovernedArtifact])
+    (:primary-key :real-estate-property-management/listingId)
+    (:required [:real-estate-property-management/listingId :real-estate-property-management/address :real-estate-property-management/askingPrice :real-estate-property-management/floorArea :real-estate-property-management/bedroomCount :real-estate-property-management/isAvailable :real-estate-property-management/listedAt])
+    (:invariant "The actor must follow the state graph :intake -> :advise -> :govern -> :decide -> :commit with optional :request-approval and :hold branches")
+    (:meaning "governed-actor"))
+
+  (class :real-estate-property-management/TenancyRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:real-estate-property-management/DomainGovernedArtifact])
+    (:primary-key :real-estate-property-management/tenancyId)
+    (:required [:real-estate-property-management/tenancyId :real-estate-property-management/tenantName :real-estate-property-management/monthlyRent :real-estate-property-management/leaseStart :real-estate-property-management/leaseEnd :real-estate-property-management/isActive :real-estate-property-management/listingId])
+    (:invariant "Hard invariants are always enforced regardless of pipeline stage; no decision may override a hard invariant check.")
+    (:meaning "governor"))
+
+  (class :real-estate-property-management/ConditionReport
+    (:extends [:kotoba/Resource])
+    (:implements [:real-estate-property-management/DomainGovernedArtifact])
+    (:primary-key :real-estate-property-management/reportId)
+    (:required [:real-estate-property-management/reportId :real-estate-property-management/inspectionDate :real-estate-property-management/overallCondition :real-estate-property-management/defectCount :real-estate-property-management/estimatedRepairCost :real-estate-property-management/isRobotGenerated :real-estate-property-management/listingId :real-estate-property-management/runId :real-estate-property-management/tenancyId])
+    (:invariant "The advisor produces recommendations that are advisory only and cannot directly mutate state; all mutations require governor approval.")
+    (:meaning "advisor"))
+
+  (class :real-estate-property-management/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:real-estate-property-management/DomainGovernedArtifact])
+    (:primary-key :real-estate-property-management/decisionId)
+    (:required [:real-estate-property-management/decisionId :real-estate-property-management/decisionType :real-estate-property-management/rationale :real-estate-property-management/decidedAt :real-estate-property-management/requiresHumanApproval :real-estate-property-management/isHardInvariant :real-estate-property-management/runId])
+    (:invariant "Robot-generated condition reports must be tagged with isRobotGenerated=true and must include a timestamp for audit traceability.")
+    (:meaning "robotics-agent"))
+
+  (class :real-estate-property-management/ActorPipelineRun
+    (:extends [:kotoba/Resource])
+    (:implements [:real-estate-property-management/DomainGovernedArtifact])
+    (:primary-key :real-estate-property-management/runId)
+    (:required [:real-estate-property-management/runId :real-estate-property-management/currentStage :real-estate-property-management/startedAt :real-estate-property-management/completedAt :real-estate-property-management/isCommitted :real-estate-property-management/retryCount])
+    (:invariant "All observations are append-only; no observation may be deleted or modified after recording, ensuring audit ledger integrity.")
+    (:meaning "observation-store"))
+
+  (relation :real-estate-property-management/propertyHasListing
+    (:from :real-estate-property-management/PropertyListing)
+    (:to :real-estate-property-management/ConditionReport)
+    (:foreign-key :real-estate-property-management/listingId))
+
+  (relation :real-estate-property-management/listingHasTenancy
+    (:from :real-estate-property-management/PropertyListing)
+    (:to :real-estate-property-management/TenancyRecord)
+    (:foreign-key :real-estate-property-management/listingId))
+
+  (relation :real-estate-property-management/pipelineRunProducedReport
+    (:from :real-estate-property-management/ActorPipelineRun)
+    (:to :real-estate-property-management/ConditionReport)
+    (:foreign-key :real-estate-property-management/runId))
+
+  (relation :real-estate-property-management/pipelineRunTriggeredDecision
+    (:from :real-estate-property-management/ActorPipelineRun)
+    (:to :real-estate-property-management/GovernorDecision)
+    (:foreign-key :real-estate-property-management/runId))
+
+  (relation :real-estate-property-management/tenancyHasConditionReport
+    (:from :real-estate-property-management/TenancyRecord)
+    (:to :real-estate-property-management/ConditionReport)
+    (:foreign-key :real-estate-property-management/tenancyId))
+
+  (action :real-estate-property-management/create-property-listing
+    (:target :real-estate-property-management/PropertyListing)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new property listing record with initial availability status and pricing information."))
+
+  (action :real-estate-property-management/generate-condition-report
+    (:target :real-estate-property-management/ConditionReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Triggers the robotics pipeline to produce a new property condition documentation report for a listing."))
+
+  (action :real-estate-property-management/approve-governor-decision
+    (:target :real-estate-property-management/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a governor decision that is pending human-in-the-loop review, allowing the pipeline to proceed to commit."))
+
+  (action :real-estate-property-management/escalate-pipeline-run
+    (:target :real-estate-property-management/ActorPipelineRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Escalates an in-progress actor pipeline run to human review when the governor flags an escalation condition."))
+
+  (action :real-estate-property-management/activate-tenancy
+    (:target :real-estate-property-management/TenancyRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates a tenancy record, marking it as currently occupied and linking it to the associated property listing."))
+
+)
