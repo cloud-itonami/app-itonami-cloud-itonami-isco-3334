@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3334" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-333-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.realestatepropertymanagement" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3334" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3334" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Real Estate & Property Management Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for an independent real estate and property management practice covering property listings, tenancy records, condition documentation, and governor-gated actor decisions." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/real-estate-property-management-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3334 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3334: cloud-itonami-isco-3334" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3334ToRepositoryAnchor",
+    "fromObject": "Isco3334SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3334ToCanonicalParent",
+    "fromObject": "Isco3334SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3334-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,32 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "PropertyListing": "listingId",
-  "TenancyRecord": "tenancyId",
-  "ConditionReport": "reportId",
-  "GovernorDecision": "decisionId",
-  "ActorPipelineRun": "runId"
+  "Isco3334SchemeEntry": "schemeEntryId",
+  "Isco3334ConceptNode": "conceptNodeId",
+  "Isco3334CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3334Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "create-property-listing": {
-    "objectType": "PropertyListing",
-    "primaryKey": "listingId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3334SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "generate-condition-report": {
-    "objectType": "ConditionReport",
-    "primaryKey": "reportId"
+  "register-concept-node": {
+    "objectType": "Isco3334ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-governor-decision": {
-    "objectType": "GovernorDecision",
-    "primaryKey": "decisionId"
-  },
-  "escalate-pipeline-run": {
-    "objectType": "ActorPipelineRun",
-    "primaryKey": "runId"
-  },
-  "activate-tenancy": {
-    "objectType": "TenancyRecord",
-    "primaryKey": "tenancyId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3334CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

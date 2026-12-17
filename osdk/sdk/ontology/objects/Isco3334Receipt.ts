@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PropertyListing } from './PropertyListing.js';
-import type { ConditionReport } from './ConditionReport.js';
+import type { Isco3334SchemeEntry } from './Isco3334SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TenancyRecord {
+export namespace Isco3334Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'leaseEnd'
-    | 'leaseStart'
-    | 'listingId'
-    | 'monthlyRent'
-    | 'tenancyId'
-    | 'tenantName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly conditionReports: ConditionReport.ObjectSet;
-    readonly listing: $SingleLinkAccessor<PropertyListing>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3334SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,45 +70,39 @@ export namespace TenancyRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LeaseEnd'
+     *   display name: 'ReceiptId'
      */
-    readonly leaseEnd: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LeaseStart'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly leaseStart: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ListingId'
+     *   display name: 'RootCid'
      */
-    readonly listingId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MonthlyRent'
+     *   display name: 'SchemeEntryId'
      */
-    readonly monthlyRent: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TenancyId'
+     *   display name: 'StorageBackend'
      */
-    readonly tenancyId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'TenantName'
-     */
-    readonly tenantName: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace TenancyRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TenancyRecord, TenancyRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3334Receipt, Isco3334Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TenancyRecord.Props = keyof TenancyRecord.Props,
-  > = $Osdk.Instance<TenancyRecord, OPTIONS, K>;
+    K extends keyof Isco3334Receipt.Props = keyof Isco3334Receipt.Props,
+  > = $Osdk.Instance<Isco3334Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TenancyRecord.Props = keyof TenancyRecord.Props,
+    K extends keyof Isco3334Receipt.Props = keyof Isco3334Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TenancyRecord extends $ObjectTypeDefinition {
+export interface Isco3334Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TenancyRecord';
-  primaryKeyApiName: 'tenancyId';
+  apiName: 'Isco3334Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TenancyRecord.ObjectSet;
-    props: TenancyRecord.Props;
-    linksType: TenancyRecord.Links;
-    strictProps: TenancyRecord.StrictProps;
-    requiredProps: 'tenancyId';
-    apiName: 'TenancyRecord';
-    description: 'A lease or tenancy agreement record linking a property to a tenant, tracking occupancy and contractual terms.';
-    displayName: 'Tenancy Record';
+    objectSet: Isco3334Receipt.ObjectSet;
+    props: Isco3334Receipt.Props;
+    linksType: Isco3334Receipt.Links;
+    strictProps: Isco3334Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3334Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3334.';
+    displayName: 'ISCO-3334 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface TenancyRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      conditionReports: $ObjectMetadata.Link<ConditionReport, true>;
-      listing: $ObjectMetadata.Link<PropertyListing, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3334SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'tenancyId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,45 +205,39 @@ export interface TenancyRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LeaseEnd'
+       *   display name: 'ReceiptId'
        */
-      leaseEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LeaseStart'
+       *   display name: 'RepositoryAnchorId'
        */
-      leaseStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ListingId'
+       *   display name: 'RootCid'
        */
-      listingId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MonthlyRent'
+       *   display name: 'SchemeEntryId'
        */
-      monthlyRent: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TenancyId'
+       *   display name: 'StorageBackend'
        */
-      tenancyId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TenantName'
-       */
-      tenantName: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface TenancyRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TenancyRecord';
+    rid: 'ri.Isco3334Receipt';
     status: 'ACTIVE';
-    titleProperty: 'tenancyId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TenancyRecord = {
+export const Isco3334Receipt = {
   type: 'object',
-  apiName: 'TenancyRecord',
+  apiName: 'Isco3334Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'tenancyId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TenancyRecord',
+    rid: 'ri.Isco3334Receipt',
   },
-} satisfies TenancyRecord & { internalDoNotUseMetadata: { rid: string } } as TenancyRecord;
+} satisfies Isco3334Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3334Receipt;

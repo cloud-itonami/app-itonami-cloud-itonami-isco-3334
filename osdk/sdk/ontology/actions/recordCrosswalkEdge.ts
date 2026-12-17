@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace activateTenancy {
+export namespace recordCrosswalkEdge {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    crosswalkEdgeId: {
+      displayName: 'CrosswalkEdgeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -35,44 +53,32 @@ export namespace activateTenancy {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    leaseEnd: {
-      displayName: 'LeaseEnd';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    leaseStart: {
-      displayName: 'LeaseStart';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    listingId: {
-      displayName: 'ListingId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    monthlyRent: {
-      displayName: 'MonthlyRent';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    tenancyId: {
-      displayName: 'TenancyId';
+    mappingRelation: {
+      displayName: 'MappingRelation';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    tenantName: {
-      displayName: 'TenantName';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetConceptCode: {
+      displayName: 'TargetConceptCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetSchemeCode: {
+      displayName: 'TargetSchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,10 +98,16 @@ export namespace activateTenancy {
   };
 
   /**
-   * Activates a tenancy record, marking it as currently occupied and linking it to the associated property listing.
+   * Record a verified crosswalk edge from ISCO-3334.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly conceptNodeId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly crosswalkEdgeId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,19 +115,15 @@ export namespace activateTenancy {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly mappingRelation: ActionParam.PrimitiveType<'string'>;
 
-    readonly leaseEnd?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly leaseStart: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly listingId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly targetConceptCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly monthlyRent: ActionParam.PrimitiveType<'double'>;
-
-    readonly tenancyId: ActionParam.PrimitiveType<'string'>;
-
-    readonly tenantName: ActionParam.PrimitiveType<'string'>;
+    readonly targetSchemeCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace activateTenancy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Activates a tenancy record, marking it as currently occupied and linking it to the associated property listing.
+     * Record a verified crosswalk edge from ISCO-3334.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: activateTenancy.Params,
+      args: recordCrosswalkEdge.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<activateTenancy.Params>,
+      args: ReadonlyArray<recordCrosswalkEdge.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Activates a tenancy record, marking it as currently occupied and linking it to the associated property listing.
+ * Record a verified crosswalk edge from ISCO-3334.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [conceptNodeId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} crosswalkEdgeId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"timestamp">} [leaseEnd]
- * @param {ActionParam.PrimitiveType<"timestamp">} leaseStart
- * @param {ActionParam.PrimitiveType<"string">} [listingId]
- * @param {ActionParam.PrimitiveType<"double">} monthlyRent
- * @param {ActionParam.PrimitiveType<"string">} tenancyId
- * @param {ActionParam.PrimitiveType<"string">} tenantName
+ * @param {ActionParam.PrimitiveType<"string">} mappingRelation
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetConceptCode
+ * @param {ActionParam.PrimitiveType<"string">} targetSchemeCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface activateTenancy extends ActionDefinition<activateTenancy.Signatures> {
+export interface recordCrosswalkEdge extends ActionDefinition<recordCrosswalkEdge.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'activateTenancy';
-    description: 'Activates a tenancy record, marking it as currently occupied and linking it to the associated property listing.';
-    displayName: 'Activate Tenancy';
+    apiName: 'recordCrosswalkEdge';
+    description: 'Record a verified crosswalk edge from ISCO-3334.';
+    displayName: 'Record Crosswalk Edge';
     modifiedEntities: {
-      TenancyRecord: {
+      Isco3334CrosswalkEdge: {
         created: true;
         modified: false;
       };
     };
-    parameters: activateTenancy.ParamsDefinition;
-    rid: 'ri.action.activate-tenancy';
+    parameters: recordCrosswalkEdge.ParamsDefinition;
+    rid: 'ri.action.record-crosswalk-edge';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'activate-tenancy';
+    unsanitizedApiName: 'record-crosswalk-edge';
 
-    signatures: activateTenancy.Signatures;
+    signatures: recordCrosswalkEdge.Signatures;
   };
-  apiName: 'activateTenancy';
+  apiName: 'recordCrosswalkEdge';
   type: 'action';
-  unsanitizedApiName: 'activate-tenancy';
+  unsanitizedApiName: 'record-crosswalk-edge';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const activateTenancy: activateTenancy = {
-  apiName: 'activateTenancy',
+export const recordCrosswalkEdge: recordCrosswalkEdge = {
+  apiName: 'recordCrosswalkEdge',
   type: 'action',
-  unsanitizedApiName: 'activate-tenancy',
+  unsanitizedApiName: 'record-crosswalk-edge',
   osdkMetadata: $osdkMetadata,
 };
